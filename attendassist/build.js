@@ -72,7 +72,6 @@ function headerNavSection() {
     <nav class="global-nav" aria-label="Primary">
       <div class="container global-nav-inner">
         <a class="global-nav-brand" href="/attendassist/" aria-label="AttendAssist home">
-          <img class="global-nav-logo" src="${ASSETS}/attendance-app-logo.png" alt="" width="20" height="20" />
           <span>AttendAssist</span>
         </a>
         <ul class="global-nav-links" id="global-nav-menu">
@@ -772,7 +771,6 @@ const CSS = `
     font-size: 0.75rem; font-weight: 600; letter-spacing: -0.12px;
     padding-block: 8px; white-space: nowrap;
   }
-  .global-nav-logo { width: 20px; height: 20px; border: 0; border-radius: 0; object-fit: cover; }
   .global-nav-links {
     list-style: none; display: flex; align-items: center; gap: 20px;
   }
