@@ -10,7 +10,7 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.devrav
 const BASE_URL = 'https://devravik.github.io';
 const ASSETS = '/assets/attendassist';
 function playStoreIcon(size) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M3.6 2.1c-.4.2-.6.6-.6 1.1v17.6c0 .5.2.9.6 1.1l.1.1 9.9-9.9v-.2L3.7 2l-.1.1z" opacity="0.9"/><path d="M16.9 15.4l-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1z"/><path d="M17 15.3L13.6 12 3.6 21.9c.4.4 1 .4 1.6.1l11.8-6.7z" opacity="0.75"/><path d="M17 8.7L5.2 2c-.6-.3-1.2-.3-1.6.1L13.6 12 17 8.7z" opacity="0.82"/></svg>`;
+  return `<img class="play-store-icon" src="${ASSETS}/google-play-logo.png" alt="" width="${size}" height="${size}" aria-hidden="true" style="display:inline-block;flex-shrink:0;vertical-align:middle" />`;
 }
 const PLAY_ICON = playStoreIcon(18);
 const PLAY_ICON_SM = playStoreIcon(14);
@@ -262,20 +262,29 @@ const SCREENSHOTS = [
 ];
 
 function screenshotsSection() {
+  const renderItems = (isClone) => SCREENSHOTS.map((s, idx) => `
+      <figure class="screenshot-item"${isClone ? ' aria-hidden="true"' : ''}>
+        <img class="product-render-sm" src="${ASSETS}/${s.file}" alt="${isClone ? '' : `AttendAssist - ${s.label}`}" loading="lazy" width="200" height="444" />
+        <figcaption>${s.label}</figcaption>
+      </figure>`).join('');
+
   return `
-  <section class="tile tile-dark-2 screenshots" id="screenshots">
-    <div class="container">
+  <section class="tile tile-dark-2 screenshots" id="screenshots" aria-roledescription="carousel" aria-label="App screenshots">
+    <div class="container screenshots-header">
       <div class="section-head">
         <h2>See it in action.</h2>
         <p class="section-sub">Quiet chrome. One primary action per screen.</p>
       </div>
+      <button type="button" class="btn-icon-circular carousel-pause-btn" aria-label="Pause screenshot carousel">
+        <svg class="icon-pause" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        <svg class="icon-play" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      </button>
     </div>
-    <div class="screenshots-scroll">
-      ${SCREENSHOTS.map(s => `
-      <figure class="screenshot-item">
-        <img class="product-render-sm" src="${ASSETS}/${s.file}" alt="AttendAssist - ${s.label}" loading="lazy" width="200" height="444" />
-        <figcaption>${s.label}</figcaption>
-      </figure>`).join('')}
+    <div class="screenshots-viewport">
+      <div class="screenshots-track">
+        <div class="screenshots-group">${renderItems(false)}</div>
+        <div class="screenshots-group screenshots-group-clone" aria-hidden="true">${renderItems(true)}</div>
+      </div>
     </div>
   </section>`;
 }
@@ -551,12 +560,27 @@ const NAV_SCRIPT = `<script>
 (function(){
   var btn=document.querySelector('.global-nav-toggle');
   var menu=document.getElementById('global-nav-menu');
-  if(!btn||!menu)return;
-  btn.addEventListener('click',function(){
-    var open=btn.getAttribute('aria-expanded')==='true';
-    btn.setAttribute('aria-expanded',String(!open));
-    menu.classList.toggle('is-open',!open);
-  });
+  if(btn&&menu){
+    btn.addEventListener('click',function(){
+      var open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',String(!open));
+      menu.classList.toggle('is-open',!open);
+    });
+  }
+  var pauseBtn=document.querySelector('.carousel-pause-btn');
+  var track=document.querySelector('.screenshots-track');
+  if(pauseBtn&&track){
+    var pauseIcon=pauseBtn.querySelector('.icon-pause');
+    var playIcon=pauseBtn.querySelector('.icon-play');
+    pauseBtn.addEventListener('click',function(){
+      var paused=track.classList.toggle('is-paused');
+      pauseBtn.setAttribute('aria-label',paused?'Play screenshot carousel':'Pause screenshot carousel');
+      if(pauseIcon&&playIcon){
+        pauseIcon.hidden=paused;
+        playIcon.hidden=!paused;
+      }
+    });
+  }
 })();
 </script>`;
 
@@ -933,18 +957,64 @@ const CSS = `
     color: var(--ink-muted-80); flex: 1;
   }
 
-  /* ─── Screenshots Gallery (Dark Tile 2) ──────────────────────────────── */
+  /* ─── Screenshots Endless Loop Carousel (Dark Tile 2) ─────────────────── */
   .screenshots { overflow-x: clip; }
-  .screenshots-scroll {
-    display: flex; gap: 24px; overflow-x: auto;
-    padding: 8px max(24px, calc((100% - 1020px) / 2 + 24px)) 24px;
-    scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.25) transparent;
-    scrollbar-gutter: stable;
+  .screenshots-header {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    margin-bottom: 48px;
+  }
+  .screenshots-header .section-head { margin: 0 auto; text-align: center; }
+  .btn-icon-circular {
+    flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 50%; border: 0;
+    background: var(--surface-chip-translucent); color: var(--ink);
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; touch-action: manipulation;
+    transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease-out;
+  }
+  .btn-icon-circular:hover { opacity: 0.9; }
+  .btn-icon-circular:active { transform: scale(0.95); }
+  .btn-icon-circular:focus-visible { outline: 2px solid var(--primary-focus); outline-offset: 2px; }
+
+  .screenshots-viewport {
+    overflow: hidden;
+    padding-block: 16px 24px;
+    mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  }
+  .screenshots-track {
+    display: flex; width: max-content;
+  }
+  .screenshots-group {
+    display: flex; gap: 24px; padding-inline-end: 24px;
   }
   .screenshot-item { flex: 0 0 auto; text-align: center; }
   .screenshot-item figcaption {
     font-size: 0.875rem; color: var(--body-muted);
     letter-spacing: -0.224px; margin-top: 14px;
+  }
+  @keyframes screenshotsLoop {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .screenshots-track {
+      animation: screenshotsLoop 42s linear infinite;
+      will-change: transform;
+    }
+    .screenshots-viewport:hover .screenshots-track,
+    .screenshots-viewport:focus-within .screenshots-track,
+    .screenshots-track.is-paused {
+      animation-play-state: paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-pause-btn,
+    .screenshots-group-clone { display: none; }
+    .screenshots-viewport {
+      overflow-x: auto; mask-image: none; -webkit-mask-image: none;
+      padding-inline: 24px; scrollbar-gutter: stable;
+    }
   }
 
   /* ─── Financial Tools (Dark Tile 3) ───────────────────────────────────── */

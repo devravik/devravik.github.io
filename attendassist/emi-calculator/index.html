@@ -288,18 +288,64 @@
     color: var(--ink-muted-80); flex: 1;
   }
 
-  /* ─── Screenshots Gallery (Dark Tile 2) ──────────────────────────────── */
+  /* ─── Screenshots Endless Loop Carousel (Dark Tile 2) ─────────────────── */
   .screenshots { overflow-x: clip; }
-  .screenshots-scroll {
-    display: flex; gap: 24px; overflow-x: auto;
-    padding: 8px max(24px, calc((100% - 1020px) / 2 + 24px)) 24px;
-    scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.25) transparent;
-    scrollbar-gutter: stable;
+  .screenshots-header {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    margin-bottom: 48px;
+  }
+  .screenshots-header .section-head { margin: 0 auto; text-align: center; }
+  .btn-icon-circular {
+    flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 50%; border: 0;
+    background: var(--surface-chip-translucent); color: var(--ink);
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; touch-action: manipulation;
+    transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease-out;
+  }
+  .btn-icon-circular:hover { opacity: 0.9; }
+  .btn-icon-circular:active { transform: scale(0.95); }
+  .btn-icon-circular:focus-visible { outline: 2px solid var(--primary-focus); outline-offset: 2px; }
+
+  .screenshots-viewport {
+    overflow: hidden;
+    padding-block: 16px 24px;
+    mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  }
+  .screenshots-track {
+    display: flex; width: max-content;
+  }
+  .screenshots-group {
+    display: flex; gap: 24px; padding-inline-end: 24px;
   }
   .screenshot-item { flex: 0 0 auto; text-align: center; }
   .screenshot-item figcaption {
     font-size: 0.875rem; color: var(--body-muted);
     letter-spacing: -0.224px; margin-top: 14px;
+  }
+  @keyframes screenshotsLoop {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .screenshots-track {
+      animation: screenshotsLoop 42s linear infinite;
+      will-change: transform;
+    }
+    .screenshots-viewport:hover .screenshots-track,
+    .screenshots-viewport:focus-within .screenshots-track,
+    .screenshots-track.is-paused {
+      animation-play-state: paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-pause-btn,
+    .screenshots-group-clone { display: none; }
+    .screenshots-viewport {
+      overflow-x: auto; mask-image: none; -webkit-mask-image: none;
+      padding-inline: 24px; scrollbar-gutter: stable;
+    }
   }
 
   /* ─── Financial Tools (Dark Tile 3) ───────────────────────────────────── */
@@ -478,7 +524,7 @@
           <a class="sub-nav-link" href="/attendassist/features/">Features</a>
           <a class="sub-nav-link" href="/attendassist/screenshots/">Screenshots</a>
           <a class="sub-nav-link" href="/attendassist/faq/">FAQ</a>
-          <a href="https://play.google.com/store/apps/details?id=com.devravik.attendassist" class="btn btn-primary btn-nav-cta" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M3.6 2.1c-.4.2-.6.6-.6 1.1v17.6c0 .5.2.9.6 1.1l.1.1 9.9-9.9v-.2L3.7 2l-.1.1z" opacity="0.9"/><path d="M16.9 15.4l-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1z"/><path d="M17 15.3L13.6 12 3.6 21.9c.4.4 1 .4 1.6.1l11.8-6.7z" opacity="0.75"/><path d="M17 8.7L5.2 2c-.6-.3-1.2-.3-1.6.1L13.6 12 17 8.7z" opacity="0.82"/></svg> Download Free</a>
+          <a href="https://play.google.com/store/apps/details?id=com.devravik.attendassist" class="btn btn-primary btn-nav-cta" target="_blank" rel="noopener noreferrer"><img class="play-store-icon" src="/assets/attendassist/google-play-logo.png" alt="" width="14" height="14" aria-hidden="true" style="display:inline-block;flex-shrink:0;vertical-align:middle" /> Download Free</a>
         </div>
       </div>
     </div>
@@ -491,7 +537,7 @@
         <h1>EMI calculator<br>for any loan</h1>
         <p class="hero-sub">Calculate monthly EMI, total interest, and payment schedule for any loan type.</p>
         <div class="hero-actions">
-          <a href="https://play.google.com/store/apps/details?id=com.devravik.attendassist" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M3.6 2.1c-.4.2-.6.6-.6 1.1v17.6c0 .5.2.9.6 1.1l.1.1 9.9-9.9v-.2L3.7 2l-.1.1z" opacity="0.9"/><path d="M16.9 15.4l-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1z"/><path d="M17 15.3L13.6 12 3.6 21.9c.4.4 1 .4 1.6.1l11.8-6.7z" opacity="0.75"/><path d="M17 8.7L5.2 2c-.6-.3-1.2-.3-1.6.1L13.6 12 17 8.7z" opacity="0.82"/></svg> Download Free on Play Store</a>
+          <a href="https://play.google.com/store/apps/details?id=com.devravik.attendassist" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><img class="play-store-icon" src="/assets/attendassist/google-play-logo.png" alt="" width="18" height="18" aria-hidden="true" style="display:inline-block;flex-shrink:0;vertical-align:middle" /> Download Free on Play Store</a>
         </div>
         <ul class="hero-bullets"><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 100% offline - no internet required</li><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> No account, no sign-up, no email, no cloud</li><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Free forever - no ads, no subscriptions</li><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Full data portability - export/import JSON</li></ul>
       </div>
@@ -595,7 +641,7 @@
           <h2>28 financial tools. Free.</h2>
           <p class="section-sub">Usually sold as separate apps. Included in AttendAssist at no cost.</p>
         </div>
-        <a href="https://play.google.com/store/apps/details?id=com.devravik.attendassist" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M3.6 2.1c-.4.2-.6.6-.6 1.1v17.6c0 .5.2.9.6 1.1l.1.1 9.9-9.9v-.2L3.7 2l-.1.1z" opacity="0.9"/><path d="M16.9 15.4l-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1z"/><path d="M17 15.3L13.6 12 3.6 21.9c.4.4 1 .4 1.6.1l11.8-6.7z" opacity="0.75"/><path d="M17 8.7L5.2 2c-.6-.3-1.2-.3-1.6.1L13.6 12 17 8.7z" opacity="0.82"/></svg> Get the App</a>
+        <a href="https://play.google.com/store/apps/details?id=com.devravik.attendassist" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><img class="play-store-icon" src="/assets/attendassist/google-play-logo.png" alt="" width="18" height="18" aria-hidden="true" style="display:inline-block;flex-shrink:0;vertical-align:middle" /> Get the App</a>
       </div>
       <div class="tools-grid">
         
@@ -703,7 +749,7 @@
       <img class="cta-logo" src="/assets/attendassist/attendance-app-logo.png" alt="AttendAssist app icon" width="72" height="72" />
       <h2>Start tracking in 30 seconds.</h2>
       <p class="section-sub">Free download. No account. Works offline from day one.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.devravik.attendassist" class="btn btn-store-hero" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M3.6 2.1c-.4.2-.6.6-.6 1.1v17.6c0 .5.2.9.6 1.1l.1.1 9.9-9.9v-.2L3.7 2l-.1.1z" opacity="0.9"/><path d="M16.9 15.4l-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1z"/><path d="M17 15.3L13.6 12 3.6 21.9c.4.4 1 .4 1.6.1l11.8-6.7z" opacity="0.75"/><path d="M17 8.7L5.2 2c-.6-.3-1.2-.3-1.6.1L13.6 12 17 8.7z" opacity="0.82"/></svg> Download on Play Store</a>
+      <a href="https://play.google.com/store/apps/details?id=com.devravik.attendassist" class="btn btn-store-hero" target="_blank" rel="noopener noreferrer"><img class="play-store-icon" src="/assets/attendassist/google-play-logo.png" alt="" width="18" height="18" aria-hidden="true" style="display:inline-block;flex-shrink:0;vertical-align:middle" /> Download on Play Store</a>
     </div>
   </section>
   </main>
@@ -766,7 +812,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 <a href="https://devravik.github.io">devravik</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.devravik.attendassist" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M3.6 2.1c-.4.2-.6.6-.6 1.1v17.6c0 .5.2.9.6 1.1l.1.1 9.9-9.9v-.2L3.7 2l-.1.1z" opacity="0.9"/><path d="M16.9 15.4l-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1z"/><path d="M17 15.3L13.6 12 3.6 21.9c.4.4 1 .4 1.6.1l11.8-6.7z" opacity="0.75"/><path d="M17 8.7L5.2 2c-.6-.3-1.2-.3-1.6.1L13.6 12 17 8.7z" opacity="0.82"/></svg> Play Store</a> &middot; <a href="https://buymeacoffee.com/devravik" target="_blank" rel="noopener noreferrer">Donate</a></span>
+        <span>© 2026 <a href="https://devravik.github.io">devravik</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.devravik.attendassist" target="_blank" rel="noopener noreferrer"><img class="play-store-icon" src="/assets/attendassist/google-play-logo.png" alt="" width="14" height="14" aria-hidden="true" style="display:inline-block;flex-shrink:0;vertical-align:middle" /> Play Store</a> &middot; <a href="https://buymeacoffee.com/devravik" target="_blank" rel="noopener noreferrer">Donate</a></span>
       </div>
     </div>
   </footer>
@@ -774,12 +820,27 @@
 (function(){
   var btn=document.querySelector('.global-nav-toggle');
   var menu=document.getElementById('global-nav-menu');
-  if(!btn||!menu)return;
-  btn.addEventListener('click',function(){
-    var open=btn.getAttribute('aria-expanded')==='true';
-    btn.setAttribute('aria-expanded',String(!open));
-    menu.classList.toggle('is-open',!open);
-  });
+  if(btn&&menu){
+    btn.addEventListener('click',function(){
+      var open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',String(!open));
+      menu.classList.toggle('is-open',!open);
+    });
+  }
+  var pauseBtn=document.querySelector('.carousel-pause-btn');
+  var track=document.querySelector('.screenshots-track');
+  if(pauseBtn&&track){
+    var pauseIcon=pauseBtn.querySelector('.icon-pause');
+    var playIcon=pauseBtn.querySelector('.icon-play');
+    pauseBtn.addEventListener('click',function(){
+      var paused=track.classList.toggle('is-paused');
+      pauseBtn.setAttribute('aria-label',paused?'Play screenshot carousel':'Pause screenshot carousel');
+      if(pauseIcon&&playIcon){
+        pauseIcon.hidden=paused;
+        playIcon.hidden=!paused;
+      }
+    });
+  }
 })();
 </script>
 </body>
