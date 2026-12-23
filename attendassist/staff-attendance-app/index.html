@@ -20,9 +20,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
   <style>
   :root {
-    --primary: #0066cc;
-    --primary-focus: #0071e3;
-    --primary-on-dark: #2997ff;
+    --primary: #1c355e;
+    --primary-hover: #254478;
+    --primary-focus: #4a7fd4;
+    --primary-on-dark: #8ab4f8;
     --ink: #1d1d1f;
     --body-on-dark: #ffffff;
     --body-muted: #cccccc;
@@ -99,7 +100,7 @@
     font-size: 0.75rem; font-weight: 600; letter-spacing: -0.12px;
     padding-block: 8px; white-space: nowrap;
   }
-  .global-nav-logo { width: 20px; height: 20px; border-radius: 5px; object-fit: cover; }
+  .global-nav-logo { width: 20px; height: 20px; border: 0; border-radius: 0; object-fit: cover; }
   .global-nav-links {
     list-style: none; display: flex; align-items: center; gap: 20px;
   }
@@ -127,10 +128,12 @@
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
   .sub-nav-title {
+    display: inline-flex; align-items: center; gap: 10px;
     font-family: var(--font-display);
     font-size: 1.3125rem; font-weight: 600; line-height: 1.19; letter-spacing: 0.231px;
     color: var(--ink);
   }
+  .sub-nav-logo { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; }
   .sub-nav-actions { display: flex; align-items: center; gap: 20px; }
   .sub-nav-link {
     font-size: 0.875rem; font-weight: 400; line-height: 1.29; letter-spacing: -0.224px;
@@ -151,7 +154,10 @@
   .btn:focus-visible { outline: 2px solid var(--primary-focus); outline-offset: 2px; }
 
   .btn-primary { background: var(--primary); color: var(--on-primary); }
-  .btn-primary:hover { background: var(--primary-focus); }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .tile-dark .btn-primary,
+  .tile-dark-2 .btn-primary,
+  .tile-dark-3 .btn-primary { border-color: rgba(255, 255, 255, 0.22); }
 
   .btn-secondary-pill {
     background: transparent; color: var(--primary);
@@ -164,7 +170,7 @@
     font-size: 1.125rem; font-weight: 300; line-height: 1; letter-spacing: 0;
     padding: 14px 28px;
   }
-  .btn-store-hero:hover { background: var(--primary-focus); }
+  .btn-store-hero:hover { background: var(--primary-hover); }
 
   .btn-nav-cta {
     font-size: 0.75rem; line-height: 1; letter-spacing: -0.12px;
@@ -519,7 +525,10 @@
     </nav>
     <div class="sub-nav-frosted">
       <div class="container sub-nav-inner">
-        <a class="sub-nav-title" href="/attendassist/">AttendAssist</a>
+        <a class="sub-nav-title" href="/attendassist/">
+          <img class="sub-nav-logo" src="/assets/attendassist/attendance-app-logo.png" alt="" width="26" height="26" />
+          <span>AttendAssist</span>
+        </a>
         <div class="sub-nav-actions">
           <a class="sub-nav-link" href="/attendassist/features/">Features</a>
           <a class="sub-nav-link" href="/attendassist/screenshots/">Screenshots</a>
