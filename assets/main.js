@@ -302,9 +302,20 @@ const applyCaptcha = () => {
     </div>`;
     return;
   }
-  const reqProfile = urlParams.get("profile");
+  const reqProfileRaw = urlParams.get("profile");
+  const profileAliases = {
+    nodejs: "nodejs-express-nextjs",
+    node: "nodejs-express-nextjs",
+    express: "nodejs-express-nextjs",
+    "node-express": "nodejs-express-nextjs",
+    "node-express-nextjs": "nodejs-express-nextjs",
+    "nodejs-nextjs": "nodejs-express-nextjs",
+    nextjs: "nodejs-express-nextjs",
+  };
+  const reqProfile = (reqProfileRaw && profileAliases[reqProfileRaw]) ? profileAliases[reqProfileRaw] : reqProfileRaw;
   activeProfileSlug = (reqProfile && profiles[reqProfile]) ? reqProfile : "backend";
   activeProfile = profiles[activeProfileSlug];
+  document.title = `Ravi K. Gupta | ${activeProfile.name}`;
   pdfFilename = activeProfileSlug === "backend" ? "Ravi-K-Gupta-Resume.pdf" : `Ravi-K-Gupta-Resume-${activeProfileSlug}.pdf`;
   pdfPath = `./assets/${pdfFilename}`;
   showTargetSelector = urlParams.get("target") === "1";

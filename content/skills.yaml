@@ -2,12 +2,13 @@ heading: Skills
 categories:
   - name: Languages & Frameworks
     items:
-      - PHP / Laravel
-      - Statamic
-      - Go (Golang, Gin, Fiber)
       - Node.js
-      - Python (FastAPI)
       - JavaScript / TypeScript
+      - Go (Golang, Gin, Fiber)
+      - PHP / Laravel
+      - Python (FastAPI)
+      - Express.js
+      - Statamic
       - CodeIgniter
       - WordPress
       - PHPUnit / Pest
@@ -50,6 +51,7 @@ categories:
       - Vue.js
       - React
       - Next.js
+      - NestJS
       - React Native (Expo)
       - Laravel Blade / Livewire
       - Tailwind CSS

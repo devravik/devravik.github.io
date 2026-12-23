@@ -18,6 +18,67 @@ items:
     links:
       - label: Genexr Analytics
         href: https://genexr.com
+  - name: Engineering Intelligence
+    category: AI Developer Tooling
+    role: Independent Software Developer
+    period: '2026'
+    layout: hero
+    description: >-
+      Deterministic engineering-quality gate for AI-generated code. Detects architecture, security, API, database,
+      testing, and UI problems across 81 detectors, attributes findings to existing technical debt vs. newly introduced
+      issues using Git merge-base attribution, and derives release decisions through a DETECT → ATTRIBUTE → UNDERSTAND →
+      REASON → DECIDE → REPAIR → VERIFY pipeline. Integrated with coding-agent environments via CLI, skills, hooks,
+      ACP/MCP, and IDE rules. Zero LLM API cost or token latency — runs entirely local.
+    image: ./assets/projects/engineering-intelligence-example.jpg
+    techStack:
+      - Static analysis pipeline (81 detectors)
+      - Git merge-base attribution
+      - CLI, MCP/ACP & IDE integrations
+      - Architecture, security & UI quality gates
+      - AI agent workflow integration
+    links:
+      - label: GitHub
+        href: https://github.com/devravik/engineering-intelligence
+  - name: LLM Router
+    category: Open Source · Go Library
+    role: Independent Software Developer
+    period: '2026'
+    layout: half
+    description: >-
+      Concurrency-safe Go library for routing LLM requests across multiple providers, models, API keys, and custom
+      OpenAI-compatible endpoints. Supports round-robin, weighted, and random routing strategies; runtime route
+      enable/disable; and fallback patterns. Keeps network execution outside the router so applications can use their
+      own client/SDK. Benchmarks at 1.3–1.8 μs selection overhead with 100 routes and zero external dependencies.
+    image: ./assets/projects/llm-router-example.jpg
+    techStack:
+      - Go (concurrency-safe)
+      - Multi-provider routing
+      - Round-robin / weighted / random strategies
+      - Runtime route management
+      - Zero external dependencies
+    links:
+      - label: GitHub
+        href: https://github.com/devravik/llm-router
+  - name: BiotechABC
+    category: Product · Bioinformatics
+    role: Senior Engineer · Waggingtail
+    period: '2026'
+    layout: half
+    description: >-
+      Web platform for molecular biology reference data and interactive bioinformatics tooling. Includes a structured
+      reference library for DNA, RNA, and protein topics alongside browser-based sequence analysis tools — including
+      primer annealing-temperature calculation that runs all parsing and math client-side, sending no sequence data to a
+      server. Designed for researchers and students needing fast, private access to scientific reference workflows.
+    image: ./assets/projects/biotechabc-example.jpg
+    techStack:
+      - Client-side scientific computation
+      - DNA/protein sequence parsing
+      - Primer Tm & GC content analysis
+      - Molecular biology reference library
+      - Browser-based interactive tooling
+    links:
+      - label: Live site
+        href: https://www.biotechabc.com
   - name: Fonefix Repair Management System
     category: Digital Transformation
     role: Senior Backend Engineer · Waggingtail
@@ -201,7 +262,7 @@ items:
         href: https://github.com/devravik/go-license-api
   - name: Top Places India
     category: Product
-    role: Senior Backend Engineer
+    role: Full Stack Engineer
     period: '2026'
     layout: half
     description: >-

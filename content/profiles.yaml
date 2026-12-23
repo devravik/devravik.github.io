@@ -24,12 +24,11 @@ backend:
     - Using async queues, workers, and Redis L1/L2 caching.
   featuredProjects:
     - Genexr Analytics
+    - Engineering Intelligence
+    - LLM Router
     - Fonefix Repair Management System
     - GigHQ
     - Planolitix
-    - Moneyguide
-    - Vetty
-    - Skillsnacks
 php-laravel:
   slug: php-laravel
   name: PHP / Laravel Developer
@@ -86,12 +85,11 @@ fullstack:
     - Docker containerization, AWS cloud infrastructure, and continuous CI/CD pipelines.
   featuredProjects:
     - Genexr Analytics
+    - Top Places India
+    - BiotechABC
     - KundaliLabs
     - Fonefix Repair Management System
     - GigHQ
-    - AttendAssist
-    - Skillsnacks
-    - Planolitix
 laravel-vue:
   slug: laravel-vue
   name: Laravel + VueJS Developer
@@ -149,12 +147,11 @@ golang-nextjs:
     - Docker containerization, Kubernetes, and self-hosted CI/CD automation.
   featuredProjects:
     - Genexr Analytics
+    - LLM Router
+    - Engineering Intelligence
     - KundaliLabs
     - Fonefix Repair Management System
     - GigHQ
-    - AttendAssist
-    - Top Places India
-    - Skillsnacks
 laravel-react:
   slug: laravel-react
   name: Laravel + React Developer
@@ -211,12 +208,11 @@ golang:
     - Docker containerization, Kubernetes orchestration, and CI/CD pipelines.
   featuredProjects:
     - Genexr Analytics
+    - LLM Router
+    - Engineering Intelligence
     - Fonefix Repair Management System
     - GigHQ
     - Planolitix
-    - Vetty
-    - Moneyguide
-    - Skillsnacks
 lead-backend:
   slug: lead-backend
   name: Lead / Principal Engineer
@@ -243,12 +239,11 @@ lead-backend:
     - Code reviews, technical debt reduction, system design, and engineering mentorship.
   featuredProjects:
     - Genexr Analytics
+    - Engineering Intelligence
+    - LLM Router
     - Fonefix Repair Management System
     - GigHQ
     - Planolitix
-    - Moneyguide
-    - Vetty
-    - AttendAssist
 python-fastapi:
   slug: python-fastapi
   name: Python / FastAPI Developer
@@ -274,9 +269,36 @@ python-fastapi:
     - Docker containerization, PyTest automation, OpenAPI docs, and CI/CD deployment.
   featuredProjects:
     - KundaliLabs
+    - BiotechABC
     - Genexr Analytics
     - Fonefix Repair Management System
-    - AttendAssist
     - Planolitix
     - Vetty
-    - Moneyguide
+nodejs-express-nextjs:
+  slug: nodejs-express-nextjs
+  name: Node.js / Express / Next.js Developer
+  heroTitle: Senior Node.js & Express Developer · Next.js & Backend Architecture
+  heroTagline: Backend engineer developing scalable REST APIs, microservices, and modern web backends with Node.js, Express.js, and Next.js.
+  printTitle: Senior Node.js, Express & Next.js Backend Engineer • REST APIs & Distributed Systems
+  summaryHeading: EXECUTIVE SUMMARY
+  summaryParagraphs:
+    - >-
+      Senior Backend Engineer with 12+ years of software engineering experience developing high-performance web
+      applications, distributed microservices, and scalable REST/GraphQL APIs with Node.js, Express.js, and Next.js.
+    - >-
+      Core stack spans Node.js, Express.js, and TypeScript paired with Next.js. Experience with PostgreSQL, MongoDB, Prisma ORM, Redis caching, real-time WebSockets, and
+      event-driven pipelines. Focused on optimizing database query performance and indexes, preventing event-loop bottlenecks, and deploying resilient services with Docker, AWS, and Vercel.
+  focusAreas:
+    - Scalable RESTful & GraphQL APIs, microservices, and middleware with Node.js, Express.js & TypeScript.
+    - Backend application architecture with Next.js 15+ (App Router, Server Actions, Route Handlers, SSR).
+    - Database schema design, query optimization, and migrations using PostgreSQL, Prisma ORM, and MongoDB.
+    - High-throughput asynchronous task processing with BullMQ, Redis caching, and real-time WebSockets.
+    - Containerized deployments with Docker, serverless functions (AWS Lambda, Vercel), and CI/CD pipelines.
+  featuredProjects:
+    - BiotechABC
+    - Genexr Analytics
+    - Top Places India
+    - TalkBridge
+    - AttendAssist
+    - Fonefix Repair Management System
+
